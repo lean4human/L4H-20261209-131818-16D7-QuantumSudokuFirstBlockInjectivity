@@ -24,6 +24,30 @@
           "value": "对每个数独，只用首块基测量各单元格便可得到这组有序概率。研究它们能否唯一确定酉等价类，可以判断二阶重建结论在更大的区块边长下是否仍然成立。"
         }
       },
+      "review": {
+        "boundary_cases": "N=3 is the first permitted side, and hN supplies NeZero N for the finite indexing. N=2 is the proved case in Theorem 7.2(1). Zero, one, and two are outside the frozen existential range. Zero and one probabilities remain valid entries of the readout.",
+        "correspondence": {
+          "conclusion": "A single complex unitary U sends each P entry to the Q entry at the same row and column by U P U*. This is the implication from readout equality to the unitary equivalence of Definition 2.2.",
+          "correspondence": "The source label N(i−1)+k corresponds to (i−1,k−1) in ZMod N × ZMod N. This bijection carries the three identity sums and the upper-left block to the Lean sums and zero block coordinates. A trace of two rank-one orthogonal projections is a real squared overlap, so complex-trace equality expresses probability equality.",
+          "definitions": "A pair of residues indexes a block coordinate and an offset. Matrices act on the N² coordinate basis. Each cell is the outer product vv* of a unit vector, rows, columns and blocks sum to identity, and the readout is the trace of a first-block projector times a cell projector.",
+          "hypotheses": "The witness side is a natural number at least three. For every P and Q at that side, both grids satisfy the Sudoku predicate and the probabilities are equal at every ordered outcome and cell triple.",
+          "reviewer": "site-review-76-XU0aMdZiSMzZ7s3l-M8ZD69ZqTFepU6mEe6UmoI0",
+          "scope": "The target formalizes the existence of a side admitting higher-order injectivity for first-block readout. Invariance under common unitary conjugation follows by trace cyclicity at each side. The other branches of §9 and the size-two theorem have separate source coordinates.",
+          "source_statement": "At p. 24, §9(1) asks whether Theorems 3.1, 4.5 and 7.2 have analogues for N ≥ 3. The frozen README spells out existence of a side for the injectivity implication of Theorem 7.2(1), using Definitions 2.1 and 2.2 and equation (7.1)."
+        },
+        "dependencies": "The target uses finite complex matrices, rank-one outer products, matrix trace, and the unitary group. The source correspondence comes from Definitions 2.1 and 2.2, equation (7.1) and §9(1). The fixed TrureTuring module is used by the disproof submission.",
+        "domains": "At an admissible N, ZMod N has N elements and paired labels index all N² rows, columns, and basis vectors. Block coordinates range over one copy of ZMod N per axis and the two offsets range over a pair.",
+        "evidence": {
+          "audit_sha256": "1861a8a407d6ab84842f12132c81cf84f7c9396ca7bafc6138163dda7e6d8274",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3fb79245208b03f40da59ad1ae6efebb8cda3a9fd4a608361770c4e6c89f6893"
+        },
+        "nonvacuity": "The fixed TrureTuring counterexample certificates supply two valid grids with equal readouts at each admissible N, including N=3. The sort and grid hypotheses therefore describe actual finite matrices and the comparison premise is realizable.",
+        "preparer": "site-publication-e9bc95d123b05eeb5cb0b94c6e1e28f9fe496894",
+        "reviewer": "site-review-76-XU0aMdZiSMzZ7s3l-M8ZD69ZqTFepU6mEe6UmoI0",
+        "source_sha256": "cbd4e2b48e6b90d4b2fe3328af6b4c3e7c33e28ae8f5cf23b1a7e6f8e13de4ae",
+        "target_digest": "f739966d46fb8b7e557f5952647b2116ac6c31e781c07f8cb43be2eec906c1c1"
+      },
       "source": {
         "authors": [
           "Fabio Deelan Cunden",
@@ -38,7 +62,7 @@
         "revision": "e9bc95d123b05eeb5cb0b94c6e1e28f9fe496894",
         "sha256": "cbd4e2b48e6b90d4b2fe3328af6b4c3e7c33e28ae8f5cf23b1a7e6f8e13de4ae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f739966d46fb8b7e557f5952647b2116ac6c31e781c07f8cb43be2eec906c1c1"
     }
   }

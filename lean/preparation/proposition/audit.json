@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound includes side three. The paper establishes the two-sided equivalence at side two, which the bound excludes.",
+      "clause": "side-quantifier",
+      "conclusion": "The existential asserts a side with the full injectivity implication. Its negation rules out every side in that range.",
+      "definitions": "Size denotes the side of each Sudoku block, while the grid side and complex dimension are both its square.",
+      "dependencies": "The target deduces N ≠ 0 directly from 3 ≤ N and uses Mathlib's finite ZMod indexing.",
+      "hypotheses": "The lower-bound witness gives positivity and the NeZero instance used for sums over residue classes.",
+      "nonvacuity": "Three belongs to the quantified range, and the fixed counterexample supplies valid grids at that side as well as every larger one.",
+      "quantifiers": "The existential side comes before the universal grid pair, so a positive answer would require one side that works for every pair.",
+      "scope_and_credit": "The authors ask for higher-order analogues in §9(1). Here the README fixes existence of one side for the injectivity part of Theorem 7.2(1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier allows equal grids, classical grids, and quantum grids at the minimal side three.",
+      "clause": "grid-pair",
+      "conclusion": "The implication applies to all labelled pairs of valid grids at the chosen side with componentwise equal readouts.",
+      "definitions": "Grid N is a function of an ordered row and column pair with values in complex matrices on the N²-dimensional space.",
+      "dependencies": "The paired-label grid type gives the common carrier, and the separate IsSudoku assumptions impose the source restrictions.",
+      "hypotheses": "Each of P and Q independently satisfies every cell, row, column and block condition in Definition 2.1.",
+      "nonvacuity": "Both grids in the fixed per-side collision satisfy IsSudoku, so the antecedent is attainable by a concrete pair.",
+      "quantifiers": "Both grids are universally quantified over the same chosen N and both Sudoku assumptions precede the measurement premise.",
+      "scope_and_credit": "The pair formulation spells out injectivity on the unitary classes in Theorem 7.2(1) as asked in §9(1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A unit vector can have vanishing coordinates. The representation includes basis projectors and is independent of the unit phase of its vector witness.",
+      "clause": "rank-one-projections",
+      "conclusion": "The hypothesis makes every cell a rank-one orthogonal projector, including all outcome projectors used for the trace readout.",
+      "definitions": "IsRankOneProjection uses entries v i times the conjugate of v j, with squared norm one. This is exactly the orthogonal projection onto the line spanned by v.",
+      "dependencies": "The definition uses complex conjugation, matrix entries and a finite sum of squared norms on the paired coordinate basis.",
+      "hypotheses": "Norm one makes v nonzero and fixes the normalization of the projection; the surrounding grid predicate also imposes the identity sums.",
+      "nonvacuity": "Canonical basis vectors provide individual normalized projector witnesses, and the fixed collision supplies simultaneous witnesses at every cell.",
+      "quantifiers": "Each row and column label determines one cell, and the normalized vector witness is existential inside that cell condition.",
+      "scope_and_credit": "The projection convention comes from p. 4 immediately before Definition 2.1 and is used for every cell in that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The block identity is imposed at the zero pair and at every other block pair, including all nine blocks at side three.",
+      "clause": "identity-sums",
+      "conclusion": "Every row, column and block resolves the identity. In particular the upper-left block gives a complete projective measurement.",
+      "definitions": "The first two sums range over a full paired label, while the block sum ranges over the two offsets at its fixed block coordinates.",
+      "dependencies": "The matrix numeral one is the identity and the nonzero side gives finite sums indexed by a product of residue classes.",
+      "hypotheses": "All three matrix identities hold simultaneously, and each cell of each grid being compared is an orthogonal rank-one projector.",
+      "nonvacuity": "The fixed counterexample supplies the three identities for both grids by its sudokuP and sudokuQ certificates.",
+      "quantifiers": "The first sum fixes the row, the second fixes the column, and the last fixes each of the two block coordinates.",
+      "scope_and_credit": "These are precisely the three sums in Definition 2.1, with the indexed grid fixed at its original cell labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extremal offsets 1 and N map to 0 and N−1 respectively, so the full block is included without wraparound identifications.",
+      "clause": "block-labels",
+      "conclusion": "The paper's first block has block coordinates (1,1) and becomes all cells with zero first coordinates in both the Lean row and column.",
+      "definitions": "Subtracting one from each one-based coordinate sends row N(i−1)+k to (i−1,k−1) and column N(j−1)+ℓ to (j−1,ℓ−1).",
+      "dependencies": "Grid and Operator share the same finite paired index type. The block sum and probability definition pick out its coordinates explicitly.",
+      "hypotheses": "The bound on N guarantees unique canonical representatives for residues, making the reindexing a bijection of labelled rows and columns.",
+      "nonvacuity": "Each block has N² distinct cells under the bijection. Both the upper-left block and the outcome range contain the zero-offset cell.",
+      "quantifiers": "Each axis has N possible block positions and N possible within-block positions, so a block has one cell at each ordered offset pair.",
+      "scope_and_credit": "The indexing matches the block formula before Definition 2.1 on p. 4 and the outcome-label convention of equation (7.1) on p. 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison covers cells in the measured block as well as elsewhere and retains outcomes with probability zero or one.",
+      "clause": "ordered-first-block-probabilities",
+      "conclusion": "Pointwise equality of the traces is equality of the labelled readout arrays. The traces are real by the rank-one formula even though Lean uses ℂ.",
+      "definitions": "The projector at ((0,s.1),(0,s.2)) supplies an outcome in its own grid, and the trace with P r c equals the squared overlap of their unit vectors.",
+      "dependencies": "Definition 2.1 ensures first-block normalization, and equation (7.1) supplies the trace formula on which the higher-order readout is based.",
+      "hypotheses": "IsSudoku makes each grid's first-block projectors a complete orthogonal family; the premise compares equal outcome labels and equal cell labels.",
+      "nonvacuity": "Identical grids have equal readouts, and the fixed per-side collision also exhibits equal readouts for two inequivalent valid grids.",
+      "quantifiers": "The premise quantifies over every outcome s and every row r and column c, so it compares N² outcomes at each of N⁴ cells.",
+      "scope_and_credit": "This is the first-block basis from Theorem 7.2(1). The general measurement basis in §9(2) has a separate image question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Side three is the smallest possible existential witness. The corresponding implication at size two is already proved in the source.",
+      "clause": "readout-implication",
+      "conclusion": "Lean asks for readout equality to imply common-unitary equivalence. Conjugation preserves the readout by cyclicity of trace, giving the converse.",
+      "definitions": "The first-block readout in the source consists of the probability components indexed by first-block offsets and the cell row and column.",
+      "dependencies": "Equation (7.1) gives the readout and Definition 2.2 gives equivalence. Cyclicity of finite matrix trace gives invariance under a common unitary.",
+      "hypotheses": "Both Sudoku predicates and the full labelled equality are assumptions of the implication at the existentially chosen side.",
+      "nonvacuity": "The fixed certificates have both antecedent Sudoku properties and even equal traces for every ordered pair of cells.",
+      "quantifiers": "Equality holds at all common outcome and cell labels before the conclusion chooses a unitary for the pair of grids.",
+      "scope_and_credit": "The source obligation is the injectivity implication of Theorem 7.2(1) beyond side two and is distinct from the convex decomposition in part (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity works for two equal grids. The definition also applies to cells with zero overlap with some first-block outcome.",
+      "clause": "common-unitary",
+      "conclusion": "The equality sends P to Q by the same unitary conjugation at each original cell, exactly as in Definition 2.2.",
+      "definitions": "Matrix.unitaryGroup is the complex unitary group on the paired basis and Matrix.conjTranspose is the adjoint denoted by U*.",
+      "dependencies": "The conclusion uses ordinary complex matrix multiplication and adjoint on the finite N²-dimensional space.",
+      "hypotheses": "The conclusion is required for each pair of valid grids satisfying ordered readout equality at the chosen side.",
+      "nonvacuity": "The relation contains identical pairs. The fixed collision demonstrates a pair of valid grids with equal readouts and no such common unitary.",
+      "quantifiers": "A single existential unitary precedes the universal row and column, so its action is common to every pair of corresponding cells.",
+      "scope_and_credit": "Definition 2.2 supplies the equivalence relation used by Theorem 7.2(1). The fixed TrureTuring declaration gives the higher-order refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3fb79245208b03f40da59ad1ae6efebb8cda3a9fd4a608361770c4e6c89f6893",
+  "repository": "lean4human/L4H-20261209-131818-16D7-QuantumSudokuFirstBlockInjectivity",
+  "reviewer_operation": "site-review-76-XU0aMdZiSMzZ7s3l-M8ZD69ZqTFepU6mEe6UmoI0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README develops the chosen branch of §9(1), p. 24, using the size-two statement in Theorem 7.2(1), p. 15, and the measurement in (7.1), p. 14. The audit covers existence of one side at least three, both universal grids, the Definition 2.1 cell and all three sum conditions, the block and outcome reindexing, all ordered probability equalities, and the one unitary of Definition 2.2 at every original cell. Common-unitary invariance follows by cyclicity of trace, so the substantive implication of the equivalence is equality of readouts implying equivalence. The other theorem analogues and the fractional Sudoku image questions remain separately located in §9.",
+  "source_digest": "cbd4e2b48e6b90d4b2fe3328af6b4c3e7c33e28ae8f5cf23b1a7e6f8e13de4ae",
+  "target_id": "proposition"
+}

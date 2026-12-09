@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an integer $N\\ge 3$ with the following property?",
+      "id": "side-quantifier",
+      "lean_fragment": "∃ (N : ℕ) (hN : 3 ≤ N),\n    letI : NeZero N := ⟨Nat.ne_of_gt (Nat.lt_of_lt_of_le (by decide : 0 < 3) hN)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any two quantum Sudoku grids $P,Q$ of size $N$, suppose",
+      "id": "grid-pair",
+      "lean_fragment": "∀ P Q : FirstBlockSudoku.Grid N,\n      FirstBlockSudoku.IsSudoku P → FirstBlockSudoku.IsSudoku Q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A quantum Sudoku of size $N$ is an $N^2\\times N^2$ array of orthogonal rank-one projections on $\\mathbb C^{N^2}$.",
+      "id": "rank-one-projections",
+      "lean_fragment": "def FirstBlockSudoku.IsRankOneProjection {N : ℕ} [NeZero N]\n    (P : FirstBlockSudoku.Operator N) : Prop :=\n  ∃ v : FirstBlockSudoku.Index N → ℂ,\n    (∑ t, star (v t) * v t) = 1 ∧\n      ∀ i j, P i j = v i * star (v j)\n\n/-- Every cell is a rank-one projection. Every row, column, and block sums to the identity. -/\ndef FirstBlockSudoku.IsSudoku {N : ℕ} [NeZero N] (P : FirstBlockSudoku.Grid N) : Prop :=\n  (∀ r c, FirstBlockSudoku.IsRankOneProjection (P r c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The projections in each row, column and $N\\times N$ block sum to the identity.",
+      "id": "identity-sums",
+      "lean_fragment": "    (∀ r, (∑ c, P r c) = 1) ∧\n    (∀ c, (∑ r, P r c) = 1) ∧\n    (∀ a c : ZMod N, (∑ b : FirstBlockSudoku.Index N, P (a, b.1) (c, b.2)) = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The block indexed by $1\\le i,j\\le N$ consists of the cells $(N(i-1)+k,N(j-1)+\\ell)$ for $1\\le k,\\ell\\le N$. The first block is the upper-left block.",
+      "id": "block-labels",
+      "lean_fragment": "abbrev FirstBlockSudoku.Index (N : ℕ) := ZMod N × ZMod N\n\nabbrev FirstBlockSudoku.Operator (N : ℕ) :=\n  Matrix (FirstBlockSudoku.Index N) (FirstBlockSudoku.Index N) ℂ\n\nabbrev FirstBlockSudoku.Grid (N : ℕ) :=\n  FirstBlockSudoku.Index N → FirstBlockSudoku.Index N → FirstBlockSudoku.Operator N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "suppose\n$$\n\\operatorname{tr}(P_{a,b}P_{r,c})\n=\\operatorname{tr}(Q_{a,b}Q_{r,c})\n$$\nfor every $1\\le a,b\\le N$ and every $1\\le r,c\\le N^2$. Each trace is the probability of the outcome labelled by cell $(a,b)$ when cell $(r,c)$ is measured in the basis of its own grid's first block.",
+      "id": "ordered-first-block-probabilities",
+      "lean_fragment": "  Matrix.trace (P (0, s.1) (0, s.2) * P r c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two probability arrays are compared at the same ordered outcome labels and cell labels, and the unitary acts at those same cell labels.",
+      "id": "readout-implication",
+      "lean_fragment": "(∀ s r c, FirstBlockSudoku.probability P s r c = FirstBlockSudoku.probability Q s r c) →\n      FirstBlockSudoku.CommonUnitary P Q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there be a single unitary $U$ on $\\mathbb C^{N^2}$ such that $Q_{r,c}=U P_{r,c}U^*$ for every cell $(r,c)$?",
+      "id": "common-unitary",
+      "lean_fragment": "  ∃ U : Matrix.unitaryGroup (FirstBlockSudoku.Index N) ℂ,\n    ∀ r c, Q r c = (U : FirstBlockSudoku.Operator N) * P r c *\n      Matrix.conjTranspose (U : FirstBlockSudoku.Operator N)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e9bc95d123b05eeb5cb0b94c6e1e28f9fe496894",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the direct injectivity question as existence of one side at least three with a universal implication on two labelled quantum Sudoku grids. The formalization uses unit-vector outer products, finite block sums, and the ordered trace table.",
+      "credit": "Fabio Deelan Cunden, Paolo Facchi, Roberto La Scala, Marilena Ligabò, and Karol Życzkowski ask the higher-order question in §9(1) and prove the size-two statement in Theorem 7.2(1). TrureTuring's SudoQFirstBlockRefutation.result and counterexample give the subsequent refutation at every larger side.",
+      "motivation": "At size two, the readout of each cell in its own grid's first-block basis retains the whole unitary class. The higher-order question tests whether those accessible data suffice at any larger block side.",
+      "statement": "Does there exist an integer $N\\ge 3$ with the following property? For any two quantum Sudoku grids $P,Q$ of size $N$, suppose\n$$\n\\operatorname{tr}(P_{a,b}P_{r,c})\n=\\operatorname{tr}(Q_{a,b}Q_{r,c})\n$$\nfor every $1\\le a,b\\le N$ and every $1\\le r,c\\le N^2$. Each trace is the probability of the outcome labelled by cell $(a,b)$ when cell $(r,c)$ is measured in the basis of its own grid's first block. Must there be a single unitary $U$ on $\\mathbb C^{N^2}$ such that $Q_{r,c}=U P_{r,c}U^*$ for every cell $(r,c)$?",
+      "title": "Do first-block probabilities determine a higher-order quantum Sudoku up to unitary equivalence?"
+    },
+    "zh": {
+      "contribution": "Lean 命题把直接单射性表述为存在一个至少为三的区块边长，使相同的有序迹表对任意两张有标号量子数独网格都推出逐格的共同酉共轭。定义以单位向量外积、有限矩阵和及迹编码。",
+      "credit": "Fabio Deelan Cunden、Paolo Facchi、Roberto La Scala、Marilena Ligabò 和 Karol Życzkowski 在第 9 节第 (1) 问提出高阶问题，并在定理 7.2(1) 证明二阶结论。后续的逐阶否证归属 TrureTuring 的 SudoQFirstBlockRefutation.result 与 counterexample。",
+      "motivation": "二阶量子数独中，用各自首块给出的基测量每格所得到的有序概率可以确定酉等价类。高阶问题问是否还存在某个更大的区块边长，使同样的测量数据足以重建酉等价类。",
+      "statement": "是否存在整数 $N\\ge 3$ 满足下列性质？任取两个大小为 $N$ 的量子数独 $P,Q$。设对所有 $1\\le a,b\\le N$ 和 $1\\le r,c\\le N^2$ 都有\n$$\n\\operatorname{tr}(P_{a,b}P_{r,c})\n=\\operatorname{tr}(Q_{a,b}Q_{r,c})\n$$\n每边的迹是用各自数独的首块基测量单元格 $(r,c)$ 时，得到由首块单元格 $(a,b)$ 标记的结果的概率。是否必有一个作用在 $\\mathbb C^{N^2}$ 上的酉算子 $U$，使每个单元格 $(r,c)$ 都满足 $Q_{r,c}=U P_{r,c}U^*$？",
+      "title": "首块测量概率能否确定高阶量子数独的酉等价类？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-131818-16D7-QuantumSudokuFirstBlockInjectivity",
+  "review_scope": {
+    "boundary_cases": "N=3 is the first permitted side, and hN supplies NeZero N for the finite indexing. N=2 is the proved case in Theorem 7.2(1). Zero, one, and two are outside the frozen existential range. Zero and one probabilities remain valid entries of the readout.",
+    "correspondence": {
+      "conclusion": "A single complex unitary U sends each P entry to the Q entry at the same row and column by U P U*. This is the implication from readout equality to the unitary equivalence of Definition 2.2.",
+      "correspondence": "The source label N(i−1)+k corresponds to (i−1,k−1) in ZMod N × ZMod N. This bijection carries the three identity sums and the upper-left block to the Lean sums and zero block coordinates. A trace of two rank-one orthogonal projections is a real squared overlap, so complex-trace equality expresses probability equality.",
+      "definitions": "A pair of residues indexes a block coordinate and an offset. Matrices act on the N² coordinate basis. Each cell is the outer product vv* of a unit vector, rows, columns and blocks sum to identity, and the readout is the trace of a first-block projector times a cell projector.",
+      "hypotheses": "The witness side is a natural number at least three. For every P and Q at that side, both grids satisfy the Sudoku predicate and the probabilities are equal at every ordered outcome and cell triple.",
+      "reviewer": "site-review-76-XU0aMdZiSMzZ7s3l-M8ZD69ZqTFepU6mEe6UmoI0",
+      "scope": "The target formalizes the existence of a side admitting higher-order injectivity for first-block readout. Invariance under common unitary conjugation follows by trace cyclicity at each side. The other branches of §9 and the size-two theorem have separate source coordinates.",
+      "source_statement": "At p. 24, §9(1) asks whether Theorems 3.1, 4.5 and 7.2 have analogues for N ≥ 3. The frozen README spells out existence of a side for the injectivity implication of Theorem 7.2(1), using Definitions 2.1 and 2.2 and equation (7.1)."
+    },
+    "dependencies": "The target uses finite complex matrices, rank-one outer products, matrix trace, and the unitary group. The source correspondence comes from Definitions 2.1 and 2.2, equation (7.1) and §9(1). The fixed TrureTuring module is used by the disproof submission.",
+    "domains": "At an admissible N, ZMod N has N elements and paired labels index all N² rows, columns, and basis vectors. Block coordinates range over one copy of ZMod N per axis and the two offsets range over a pair.",
+    "nonvacuity": "The fixed TrureTuring counterexample certificates supply two valid grids with equal readouts at each admissible N, including N=3. The sort and grid hypotheses therefore describe actual finite matrices and the comparison premise is realizable.",
+    "preparer": "site-publication-e9bc95d123b05eeb5cb0b94c6e1e28f9fe496894",
+    "reviewer": "site-review-76-XU0aMdZiSMzZ7s3l-M8ZD69ZqTFepU6mEe6UmoI0",
+    "source_sha256": "cbd4e2b48e6b90d4b2fe3328af6b4c3e7c33e28ae8f5cf23b1a7e6f8e13de4ae",
+    "target_digest": "f739966d46fb8b7e557f5952647b2116ac6c31e781c07f8cb43be2eec906c1c1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fabio Deelan Cunden",
+      "Paolo Facchi",
+      "Roberto La Scala",
+      "Marilena Ligabò",
+      "Karol Życzkowski"
+    ],
+    "locator": "§9, Question (1), p. 24, the part asking for a higher-order analogue of Theorem 7.2(1). 第 9 节第 (1) 问，第 24 页，询问定理 7.2(1) 是否有高阶类比的部分。",
+    "path": "README.md",
+    "prior_credit": "The five authors prove the corresponding equivalence at block side two in Theorem 7.2(1), using the opposite-block invariant of Theorem 4.5. The higher-order implication is posed in §9 of this version.",
+    "revision": "e9bc95d123b05eeb5cb0b94c6e1e28f9fe496894",
+    "sha256": "cbd4e2b48e6b90d4b2fe3328af6b4c3e7c33e28ae8f5cf23b1a7e6f8e13de4ae"
+  },
+  "source_digest": "cbd4e2b48e6b90d4b2fe3328af6b4c3e7c33e28ae8f5cf23b1a7e6f8e13de4ae",
+  "sources": {
+    "README.md": {
+      "sha256": "cbd4e2b48e6b90d4b2fe3328af6b4c3e7c33e28ae8f5cf23b1a7e6f8e13de4ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Complex.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.LinearAlgebra.UnitaryGroup\n\nopen scoped BigOperators Matrix\n\n/-- A row, column, or basis label is a pair of side-`N` coordinates.\nFor a row or column, the first coordinate gives the block index. -/\nabbrev FirstBlockSudoku.Index (N : ℕ) := ZMod N × ZMod N\n\nabbrev FirstBlockSudoku.Operator (N : ℕ) :=\n  Matrix (FirstBlockSudoku.Index N) (FirstBlockSudoku.Index N) ℂ\n\nabbrev FirstBlockSudoku.Grid (N : ℕ) :=\n  FirstBlockSudoku.Index N → FirstBlockSudoku.Index N → FirstBlockSudoku.Operator N\n\n/-- An orthogonal rank-one projection onto the span of a unit vector. -/\ndef FirstBlockSudoku.IsRankOneProjection {N : ℕ} [NeZero N]\n    (P : FirstBlockSudoku.Operator N) : Prop :=\n  ∃ v : FirstBlockSudoku.Index N → ℂ,\n    (∑ t, star (v t) * v t) = 1 ∧\n      ∀ i j, P i j = v i * star (v j)\n\n/-- Every cell is a rank-one projection. Every row, column, and block sums to the identity. -/\ndef FirstBlockSudoku.IsSudoku {N : ℕ} [NeZero N] (P : FirstBlockSudoku.Grid N) : Prop :=\n  (∀ r c, FirstBlockSudoku.IsRankOneProjection (P r c)) ∧\n    (∀ r, (∑ c, P r c) = 1) ∧\n    (∀ c, (∑ r, P r c) = 1) ∧\n    (∀ a c : ZMod N, (∑ b : FirstBlockSudoku.Index N, P (a, b.1) (c, b.2)) = 1)\n\n/-- The outcome labelled by `s` in the grid's own first block, at cell `(r,c)`. -/\nnoncomputable def FirstBlockSudoku.probability {N : ℕ} [NeZero N]\n    (P : FirstBlockSudoku.Grid N) (s r c : FirstBlockSudoku.Index N) : ℂ :=\n  Matrix.trace (P (0, s.1) (0, s.2) * P r c)\n\n/-- One unitary conjugates both grids cell by cell at their original labels. -/\ndef FirstBlockSudoku.CommonUnitary {N : ℕ} [NeZero N]\n    (P Q : FirstBlockSudoku.Grid N) : Prop :=\n  ∃ U : Matrix.unitaryGroup (FirstBlockSudoku.Index N) ℂ,\n    ∀ r c, Q r c = (U : FirstBlockSudoku.Operator N) * P r c *\n      Matrix.conjTranspose (U : FirstBlockSudoku.Operator N)\n\n/-- There is a side `N ≥ 3` at which equality of first-block probabilities forces equivalence. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (N : ℕ) (hN : 3 ≤ N),\n    letI : NeZero N := ⟨Nat.ne_of_gt (Nat.lt_of_lt_of_le (by decide : 0 < 3) hN)⟩\n    ∀ P Q : FirstBlockSudoku.Grid N,\n      FirstBlockSudoku.IsSudoku P → FirstBlockSudoku.IsSudoku Q →\n      (∀ s r c, FirstBlockSudoku.probability P s r c = FirstBlockSudoku.probability Q s r c) →\n      FirstBlockSudoku.CommonUnitary P Q\n",
+    "state": "preparing",
+    "target_digest": "f739966d46fb8b7e557f5952647b2116ac6c31e781c07f8cb43be2eec906c1c1"
+  },
+  "target_id": "proposition"
+}
