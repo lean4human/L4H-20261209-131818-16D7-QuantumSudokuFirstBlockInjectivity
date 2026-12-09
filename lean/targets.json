@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-131818-16D7-QuantumSudokuFirstBlockInjectivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist an integer $N\\ge 3$ with the following property? For any two quantum Sudoku grids $P,Q$ of size $N$, suppose\n$$\n\\operatorname{tr}(P_{a,b}P_{r,c})\n=\\operatorname{tr}(Q_{a,b}Q_{r,c})\n$$\nfor every $1\\le a,b\\le N$ and every $1\\le r,c\\le N^2$. Each trace is the probability of the outcome labelled by cell $(a,b)$ when cell $(r,c)$ is measured in the basis of its own grid's first block. Must there be a single unitary $U$ on $\\mathbb C^{N^2}$ such that $Q_{r,c}=U P_{r,c}U^*$ for every cell $(r,c)$?",
+          "title": "Do first-block probabilities determine a higher-order quantum Sudoku up to unitary equivalence?",
+          "value": "The ordered probabilities are accessible from one measurement setup for each grid. Determining whether they are injective on unitary classes tests whether the size-two reconstruction result survives at any larger block side."
+        },
+        "zh": {
+          "statement": "是否存在整数 $N\\ge 3$ 满足下列性质？任取两个大小为 $N$ 的量子数独 $P,Q$。设对所有 $1\\le a,b\\le N$ 和 $1\\le r,c\\le N^2$ 都有\n$$\n\\operatorname{tr}(P_{a,b}P_{r,c})\n=\\operatorname{tr}(Q_{a,b}Q_{r,c})\n$$\n每边的迹是用各自数独的首块基测量单元格 $(r,c)$ 时，得到由首块单元格 $(a,b)$ 标记的结果的概率。是否必有一个作用在 $\\mathbb C^{N^2}$ 上的酉算子 $U$，使每个单元格 $(r,c)$ 都满足 $Q_{r,c}=U P_{r,c}U^*$？",
+          "title": "首块测量概率能否确定高阶量子数独的酉等价类？",
+          "value": "对每个数独，只用首块基测量各单元格便可得到这组有序概率。研究它们能否唯一确定酉等价类，可以判断二阶重建结论在更大的区块边长下是否仍然成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Fabio Deelan Cunden",
+          "Paolo Facchi",
+          "Roberto La Scala",
+          "Marilena Ligabò",
+          "Karol Życzkowski"
+        ],
+        "locator": "§9, Question (1), p. 24, the part asking for a higher-order analogue of Theorem 7.2(1). 第 9 节第 (1) 问，第 24 页，询问定理 7.2(1) 是否有高阶类比的部分。",
+        "path": "README.md",
+        "prior_credit": "The five authors prove the corresponding equivalence at block side two in Theorem 7.2(1), using the opposite-block invariant of Theorem 4.5. The higher-order implication is posed in §9 of this version.",
+        "revision": "e9bc95d123b05eeb5cb0b94c6e1e28f9fe496894",
+        "sha256": "cbd4e2b48e6b90d4b2fe3328af6b4c3e7c33e28ae8f5cf23b1a7e6f8e13de4ae"
+      },
+      "state": "preparing",
+      "target_digest": "f739966d46fb8b7e557f5952647b2116ac6c31e781c07f8cb43be2eec906c1c1"
+    }
+  }
 }
